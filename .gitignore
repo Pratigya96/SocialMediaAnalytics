@@ -1,0 +1,23 @@
+# Environment files (never commit real secrets)
+.env
+.env.local
+SMD/env/*.env
+
+# Dependencies
+node_modules/
+SMD/frontend/node_modules/
+.next/
+SMD/frontend/.next/
+
+# Generated media outputs
+SMD/media/raw/*
+!SMD/media/raw/.gitkeep
+SMD/media/voiceovers/*
+!SMD/media/voiceovers/.gitkeep
+SMD/media/rendered/*
+!SMD/media/rendered/.gitkeep
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
