@@ -48,11 +48,43 @@ flowchart TB
     ORCH --> PUB
     ORCH --> TG
 
-    TREND <--> META & YT
-    ACCT <--> META & YT
+    TREND <--> META
+    TREND <--> YT
+    ACCT <--> META
+    ACCT <--> YT
     CREATE --> GEM --> FF
-    PUB <--> META & YT
+    PUB <--> META
+    PUB <--> YT
     TG <--> TELE
+```
+
+### Visual Overview (Plain-Text Diagram)
+```text
++-----------------------------------------------------------------------+
+|  LAYER 1: FRONTEND (Next.js — AWS Amplify / Local)                    |
+|  [Marketing Homepage]  [Auth + Admin Gate]  [Dashboard]  [n8n Iframe] |
++-----------------------------------+-----------------------------------+
+                                    | HTTPS / JSON
+                                    v
++-----------------------------------------------------------------------+
+|  LAYER 2: APPLICATION & DATA                                          |
+|  [Next.js API Routes / Webhooks] <---> [(PostgreSQL Database)]        |
++-----------------------------------+-----------------------------------+
+                                    | HTTP Webhooks (Trigger & Callback)
+                                    v
++-----------------------------------------------------------------------+
+|  LAYER 3: n8n ORCHESTRATION (Local Dev — http://localhost:5678)       |
+|                        [Orchestrator Workflow]                        |
+|      +------------+------------+------------+------------+            |
+|      v            v            v            v            v            |
+|  [Trends]   [Account]    [Creation]   [Publishing]  [Telegram]        |
++------+------------+------------+------------+------------+------------+
+       |            |            |            |            |
+       v            v            v            v            v
++-------------------------+ +----------------+ +------------------------+
+| LAYER 5: SOCIAL APIs    | | LAYER 4: MEDIA | | LAYER 5: MESSAGING     |
+| Meta (IG/FB) & YouTube  | | Gemini + FFmpeg| | Telegram Bot API       |
++-------------------------+ +----------------+ +------------------------+
 ```
 
 ---
