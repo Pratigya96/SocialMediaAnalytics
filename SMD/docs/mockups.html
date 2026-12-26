@@ -243,15 +243,25 @@
         </div>
 
         <nav class="space-y-1 text-sm">
-          <button onclick="showDashPanel('overview', this)" class="nav-item active w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Overview</button>
-          <button onclick="showDashPanel('accounts', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Account Setup</button>
-          <button onclick="showDashPanel('agents', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Agent Configuration</button>
-          <button onclick="showDashPanel('storyboard', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Trends &amp; Storyboards</button>
-          <button onclick="showDashPanel('review', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Video Review</button>
-          <button onclick="showDashPanel('n8n', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">n8n Workflows (A10)</button>
-          <button onclick="showDashPanel('analytics', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Analytics</button>
-          <button onclick="showDashPanel('admin', this)" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-amber-300/90 hover:bg-zinc-900 transition">Admin • Auth Queue</button>
+          <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">Command Center</div>
+          <button onclick="showDashPanel('overview', this)" class="nav-item active w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Overview</button>
+          <button onclick="showDashPanel('accounts', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Account Setup</button>
+          <button onclick="showDashPanel('agents', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Agent Configuration</button>
+          <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">Content Planner</div>
+          <button onclick="showDashPanel('storyboard', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Trends &amp; Storyboards</button>
+          <button onclick="showDashPanel('review', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Video Review (96)</button>
+          <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">System &amp; Analytics</div>
+          <button onclick="showDashPanel('n8n', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">n8n Workflows (A10)</button>
+          <button onclick="showDashPanel('analytics', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-900 transition">Analytics &amp; Audit</button>
+          <button onclick="showDashPanel('admin', this)" class="nav-item w-full text-left px-3 py-2 rounded-lg text-amber-300/90 hover:bg-zinc-900 transition">Admin • Auth Queue</button>
         </nav>
+
+        <!-- Bottom "Next Up" Card (from Video 5) -->
+        <div class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase text-indigo-400">Next Up</div>
+          <div class="text-xs font-semibold text-white">IG Reel #14 Ready</div>
+          <div class="text-[11px] text-zinc-400">Waiting for approval</div>
+        </div>
       </div>
 
       <button onclick="switchMainView('marketing')" class="mt-6 w-full px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-400 text-left">
@@ -375,11 +385,27 @@
       <!-- PANEL 4: TRENDS & STORYBOARDS -->
       <div id="dash-storyboard" class="dash-panel space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <h1 class="text-2xl font-bold">Trends &amp; Storyboards</h1>
+          <div>
+            <h1 class="text-2xl font-bold">Trends &amp; Storyboards</h1>
+            <div class="flex gap-2 mt-2 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-medium">Topics</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">Top Posts</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">Competitor Creators</span>
+            </div>
+          </div>
           <div class="flex gap-2">
             <input type="text" placeholder="Add IG handle or YT/FB URL..." class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-xs w-64" />
             <button class="px-4 py-2 rounded-lg bg-indigo-600 text-xs font-semibold">+ Add Reference</button>
           </div>
+        </div>
+
+        <!-- Tracked Hashtags (from Video 5) -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-zinc-400 font-medium">Tracked Hashtags:</span>
+          <span class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-indigo-300">#aiautomation (2.1M)</span>
+          <span class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-indigo-300">#facelessreels (890K)</span>
+          <span class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-indigo-300">#n8nworkflow (420K)</span>
+          <button class="px-2.5 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300">+ Add Hashtag</button>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4">
@@ -458,14 +484,22 @@
         </div>
       </div>
 
-      <!-- PANEL 7: ANALYTICS -->
+      <!-- PANEL 7: ANALYTICS & POST AUDIT -->
       <div id="dash-analytics" class="dash-panel space-y-6">
-        <h1 class="text-2xl font-bold">Basic Analytics</h1>
+        <h1 class="text-2xl font-bold">Analytics &amp; Post Audit</h1>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">Views</div><div class="text-2xl font-bold mt-1">420.5K</div></div>
-          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">10s Skip</div><div class="text-2xl font-bold mt-1 text-emerald-400">14.2%</div></div>
-          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">20s Skip</div><div class="text-2xl font-bold mt-1 text-amber-400">26.8%</div></div>
-          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">Unmet Searches</div><div class="text-2xl font-bold mt-1 text-indigo-400">12 Topics</div></div>
+          <div class="tile-hover p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">Views</div><div class="text-2xl font-bold mt-1">420.5K <span class="text-xs text-emerald-400">+18%</span></div></div>
+          <div class="tile-hover p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">10s Skip</div><div class="text-2xl font-bold mt-1 text-emerald-400">14.2%</div></div>
+          <div class="tile-hover p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">20s Skip</div><div class="text-2xl font-bold mt-1 text-amber-400">26.8%</div></div>
+          <div class="tile-hover p-4 rounded-xl bg-zinc-900 border border-zinc-800"><div class="text-xs text-zinc-400">Unmet Searches</div><div class="text-2xl font-bold mt-1 text-indigo-400">12 Topics</div></div>
+        </div>
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+          <div class="text-sm font-semibold">Caption &amp; Retention Check (vs. Typical)</div>
+          <div class="grid md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-emerald-400">✓ Opening Hook: Strong (&lt;3s)</div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-emerald-400">✓ Call-to-Action: Clear</div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-amber-400">! Hashtags: Add 2 niche tags</div>
+          </div>
         </div>
       </div>
 
