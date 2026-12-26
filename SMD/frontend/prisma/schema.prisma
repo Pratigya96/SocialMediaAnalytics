@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Platform {
+  INSTAGRAM
+  YOUTUBE
+  FACEBOOK
+  LINKEDIN
+}
+
+model User {
+  id           String           @id @default(cuid())
+  username     String           @unique
+  email        String           @unique
+  passwordHash String
+  role         UserRole         @default(USER)
+  status       ApprovalStatus   @default(PENDING)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  accounts     SocialAccount[]
+  agentConfigs AgentConfig[]
+  goals        Goal[]
+}
+
+model SocialAccount {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform     Platform
+  accountName  String
+  accountId    String
+  accessToken  String
+  refreshToken String?
+  isConnected  Boolean   @default(false)
+  lastTestedAt DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@unique([userId, platform])
+}
+
+model AgentConfig {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agentKey      String   // trend | account | creation
+  systemPrompt  String
+  customPrompt  String   @default("")
+  workflowOrder Int
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, agentKey])
+}
+
+model Goal {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetViews   Int
+  timeframeDays Int
+  currentViews  Int      @default(0)
+  status        String   @default("ACTIVE")
+  createdAt     DateTime @default(now())
+  stories       Story[]
+}
+
+model Trend {
+  id          String   @id @default(cuid())
+  platform    Platform
+  title       String
+  description String
+  growthLabel String
+  sourceRef   String   @default("system") // system | custom handle/url
+  createdAt   DateTime @default(now())
+}
+
+model Story {
+  id              String         @id @default(cuid())
+  goalId          String?
+  goal            Goal?          @relation(fields: [goalId], references: [id])
+  heading         String
+  summary         String
+  hook            String
+  body            String
+  suspense        String
+  cta             String
+  hookScore       Int            @default(85)
+  factChecked     Boolean        @default(true)
+  status          ApprovalStatus @default(PENDING)
+  rejectionReason String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}

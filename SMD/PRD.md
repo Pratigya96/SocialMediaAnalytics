@@ -120,13 +120,13 @@
 
 ---
 
-## 8. Actionable Implementation Roadmap
-1. **Phase 1 — Foundation & Auth:** Build the cinematic marketing homepage, user ID/password authentication, and OAuth/API integrations for Instagram, YouTube, and Facebook (with LinkedIn as an optional future connector).
-2. **Phase 2 — Goal & n8n Orchestration:** Implement the goal-setting interface, the backend n8n workflows (Orchestrator and specialized agent workflows), and the dashboard **Workflow** section to visualize and debug n8n executions.
-3. **Phase 3 — Trend & Script Engine:** Build the Top-5 trend scraper/analyzer, account-performance comparator, 3-topic selector, and structured script generator (Hook, Body, Suspense, CTA).
-4. **Phase 4 — Approval & Production Pipeline:** Implement the pre-production story approval queue (Pending/Approved/Rejected + feedback memory), video generation (9:16 & 16:9), and post-production video review/publishing gate.
-5. **Phase 5 — Mobile Approvals:** Integrate WhatsApp (first) and Telegram (second) webhooks/bots for remote review and approval.
-6. **Phase 6 — Deep Analytics & Feedback Loop:** Build the post-publish analytics dashboard (demographics, 10s/20s skip rates, Meta metrics, unmet search discovery) and wire insights back into the n8n Orchestrator for autonomous goal-driven iterations.
+## 8. Actionable Implementation Roadmap (Revised)
+1. **Phase 1 — Foundation, Auth, Admin Gate & Accounts:** Build the **SMD** cinematic marketing homepage (`Home` / `Login → Dashboard` toggle, hero image slider, large image+text tiles, footer), multi-user SaaS sign-up with **Admin • Auth Queue** approval inside the Admin Dashboard, **Account Setup** tiles (IG/YT/FB) with parameter configuration + **Test & Connect** gate (LinkedIn optional/planned), and step-by-step Meta & Google API setup guides.
+2. **Phase 2 — Command Center Shell & n8n Orchestration:** Build the grouped glassmorphic Command Center sidebar, read-only **Overview** sequence snapshot (`Trends → Stories → Videos → Post Audit`), **Agent Configuration** (Trend, Account, Creation in workflow order with custom prompts layered on locked defaults), local **n8n** backend workflows (no LangGraph), and the **embedded n8n iframe (`A10`)** in the left navigation.
+3. **Phase 3 — Trends, Competitors & Storyboard Engine:** Build the **Topics | Top Posts | Competitor Creators** tabs, **Tracked Hashtags** pills, **custom IG handle / YT / FB reference input**, **Style Learner / Hook Scorer / Fact Checker** indicators, and **Story Approval Cards** displaying heading + summary (no transcript) with Hook, Body, Suspense, and CTA plus rejection feedback memory.
+4. **Phase 4 — Production, Calendar & Side-by-Side Video Review:** Implement the **Production & Weekly Calendar** (Subtitles, Gemini Voiceover, B-Roll & Motion Graphics), dynamic styles (faceless, motion graphics, AI avatar) using **Gemini voices**, **side-by-side Video & Thumbnail review** in 9:16 (IG) and 16:9 (YT/FB), **Saved Collections**, and **"What Pauses the Loop"** safety guardrails.
+5. **Phase 5 — Mobile Approvals:** Integrate **Telegram first** (instant & free) for remote approvals, followed by **WhatsApp** once Meta Business verification is completed.
+6. **Phase 6 — Analytics, Post Audit & Feedback Loop:** Start with **basic analytics & Post Audit** (Views, Reach, 10s/20s skip rates, Performance vs. Typical, Caption Check, unmet searches), then expand into full Meta metrics and demographic breakdowns (device, age, gender, geography, language) wired back into the n8n Orchestrator.
 
 ---
 

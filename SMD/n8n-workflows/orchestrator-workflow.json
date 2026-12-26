@@ -1,0 +1,61 @@
+{
+  "name": "SMD - Master Orchestrator (Phases 1-3)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "orchestrator",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-orchestrator",
+      "name": "Goal Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { step: 'trend-discovery', status: 'queued', goal: $json.body || $json, receivedAt: new Date().toISOString() } }];"
+      },
+      "id": "node-trend-prep",
+      "name": "1. Trend Agent Prep",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ...$json, step: 'account-analysis', note: 'Compare Top 5 trends against linked account retention & hooks' } }];"
+      },
+      "id": "node-account-prep",
+      "name": "2. Account Agent Prep",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ...$json, step: 'creation-storyboard', note: 'Draft 3 story summaries with Hook, Body, Suspense, CTA (skip rejected history)' } }];"
+      },
+      "id": "node-creation-prep",
+      "name": "3. Creation Agent Prep",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Goal Webhook Trigger": {
+      "main": [[{ "node": "1. Trend Agent Prep", "type": "main", "index": 0 }]]
+    },
+    "1. Trend Agent Prep": {
+      "main": [[{ "node": "2. Account Agent Prep", "type": "main", "index": 0 }]]
+    },
+    "2. Account Agent Prep": {
+      "main": [[{ "node": "3. Creation Agent Prep", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
