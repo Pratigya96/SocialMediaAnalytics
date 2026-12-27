@@ -61,6 +61,73 @@ export interface CompetitorRecord {
   videosAnalyzed: number;
 }
 
+export interface VideoRecord {
+  id: string;
+  storyId: string;
+  title: string;
+  platform: Platform;
+  aspectRatio: "9:16" | "16:9";
+  style: "Faceless Narrated" | "Motion Graphics" | "AI Avatar";
+  voiceover: string;
+  renderProgress: {
+    subtitles: number;
+    voiceover: number;
+    brollAndMotion: number;
+  };
+  captionCheck: {
+    hook: boolean;
+    cta: boolean;
+    hashtags: boolean;
+    readability: boolean;
+  };
+  status: ApprovalStatus;
+  rejectionComment?: string;
+  publishedAt?: string;
+}
+
+export interface ScheduleItem {
+  day: string;
+  label: string;
+  platform: Platform;
+  aspectRatio: "9:16" | "16:9";
+}
+
+export interface CollectionItem {
+  id: string;
+  title: string;
+  count: number;
+  category: string;
+}
+
+export interface AnalyticsState {
+  views: number;
+  reach: number;
+  watchTimeHours: number;
+  likes: number;
+  shares: number;
+  comments: number;
+  subscriptionsGained: number;
+  scrollPastRatePct: number;
+  skip10sPct: number;
+  skip20sPct: number;
+  vsTypical: { label: string; value: string; pct: number; tone: "emerald" | "indigo" | "purple" | "amber" }[];
+  unmetSearches: { query: string; volume: string; queued: boolean }[];
+  demographics: {
+    device: { label: string; pct: number }[];
+    age: { label: string; pct: number }[];
+    gender: { label: string; pct: number }[];
+    geography: { label: string; pct: number }[];
+    language: { label: string; pct: number }[];
+  };
+}
+
+export interface TelegramConfigState {
+  enabled: boolean;
+  chatId: string;
+  lastApprovalEvent: string | null;
+  whatsappStatus: "PLANNED_PENDING_META_VERIFICATION";
+}
+
 export interface AppState {
   users: UserRecord[];
   accounts: SocialAccountRecord[];
@@ -69,6 +136,11 @@ export interface AppState {
   hashtags: { tag: string; views: string }[];
   competitors: CompetitorRecord[];
   stories: StoryRecord[];
+  videos: VideoRecord[];
+  schedule: ScheduleItem[];
+  collections: CollectionItem[];
+  analytics: AnalyticsState;
+  telegram: TelegramConfigState;
   goal: {
     targetViews: number;
     currentViews: number;
@@ -229,6 +301,117 @@ const initialState: AppState = {
       status: "PENDING",
     },
   ],
+  videos: [
+    {
+      id: "v1",
+      storyId: "s1",
+      title: "IG Reel #14 — Save 15 Hrs/Wk with n8n",
+      platform: "INSTAGRAM",
+      aspectRatio: "9:16",
+      style: "Motion Graphics",
+      voiceover: "Gemini Studio Voice",
+      renderProgress: { subtitles: 100, voiceover: 100, brollAndMotion: 100 },
+      captionCheck: { hook: true, cta: true, hashtags: true, readability: true },
+      status: "PENDING",
+    },
+    {
+      id: "v2",
+      storyId: "s2",
+      title: "YouTube — Gemini Voice vs Human Narration",
+      platform: "YOUTUBE",
+      aspectRatio: "16:9",
+      style: "Faceless Narrated",
+      voiceover: "Gemini Studio Voice",
+      renderProgress: { subtitles: 100, voiceover: 100, brollAndMotion: 78 },
+      captionCheck: { hook: true, cta: true, hashtags: false, readability: true },
+      status: "PENDING",
+    },
+    {
+      id: "v3",
+      storyId: "s3",
+      title: "Facebook — 3-Second Hook Formula",
+      platform: "FACEBOOK",
+      aspectRatio: "16:9",
+      style: "AI Avatar",
+      voiceover: "Gemini Studio Voice",
+      renderProgress: { subtitles: 100, voiceover: 100, brollAndMotion: 100 },
+      captionCheck: { hook: true, cta: true, hashtags: true, readability: true },
+      status: "APPROVED",
+      publishedAt: "2026-12-26T18:30:00Z",
+    },
+  ],
+  schedule: [
+    { day: "Mon", label: "IG Reel #14", platform: "INSTAGRAM", aspectRatio: "9:16" },
+    { day: "Tue", label: "YT Blind Test", platform: "YOUTUBE", aspectRatio: "16:9" },
+    { day: "Wed", label: "FB Hook Formula", platform: "FACEBOOK", aspectRatio: "16:9" },
+    { day: "Thu", label: "IG AI Hacks", platform: "INSTAGRAM", aspectRatio: "9:16" },
+    { day: "Fri", label: "Audit & Re-loop", platform: "YOUTUBE", aspectRatio: "16:9" },
+  ],
+  collections: [
+    { id: "c1", title: "Winning Hooks", count: 14, category: "Scripts" },
+    { id: "c2", title: "Viral Thumbnails", count: 22, category: "Design" },
+    { id: "c3", title: "B-Roll References", count: 31, category: "Media" },
+    { id: "c4", title: "Saved Trends", count: 9, category: "Research" },
+  ],
+  analytics: {
+    views: 420500,
+    reach: 618200,
+    watchTimeHours: 14200,
+    likes: 31400,
+    shares: 8920,
+    comments: 2140,
+    subscriptionsGained: 3840,
+    scrollPastRatePct: 28.4,
+    skip10sPct: 14.2,
+    skip20sPct: 26.8,
+    vsTypical: [
+      { label: "Views vs. Typical", value: "+34% above avg", pct: 84, tone: "emerald" },
+      { label: "Engagement Rate", value: "6.8%", pct: 68, tone: "indigo" },
+      { label: "Save Rate", value: "4.1%", pct: 55, tone: "purple" },
+      { label: "10s Skip Rate (lower is better)", value: "14.2%", pct: 24, tone: "emerald" },
+      { label: "20s Skip Rate", value: "26.8%", pct: 42, tone: "amber" },
+    ],
+    unmetSearches: [
+      { query: "n8n Instagram auto poster", volume: "14.2K/mo", queued: false },
+      { query: "Gemini voiceover vs ElevenLabs", volume: "9.8K/mo", queued: false },
+      { query: "faceless YouTube shorts workflow", volume: "21.4K/mo", queued: false },
+    ],
+    demographics: {
+      device: [
+        { label: "Mobile", pct: 78 },
+        { label: "Desktop", pct: 18 },
+        { label: "Tablet / TV", pct: 4 },
+      ],
+      age: [
+        { label: "18–24", pct: 34 },
+        { label: "25–34", pct: 41 },
+        { label: "35–44", pct: 17 },
+        { label: "45+", pct: 8 },
+      ],
+      gender: [
+        { label: "Male", pct: 58 },
+        { label: "Female", pct: 40 },
+        { label: "Other", pct: 2 },
+      ],
+      geography: [
+        { label: "India", pct: 46 },
+        { label: "United States", pct: 24 },
+        { label: "United Kingdom", pct: 11 },
+        { label: "Other", pct: 19 },
+      ],
+      language: [
+        { label: "English", pct: 64 },
+        { label: "Hindi", pct: 29 },
+        { label: "Other", pct: 7 },
+      ],
+    },
+  },
+  telegram: {
+    enabled: false,
+    chatId: "",
+    lastApprovalEvent: null,
+    whatsappStatus: "PLANNED_PENDING_META_VERIFICATION",
+  },
   goal: {
     targetViews: 1000000,
     currentViews: 420500,

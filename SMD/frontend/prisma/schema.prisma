@@ -104,6 +104,52 @@ model Story {
   factChecked     Boolean        @default(true)
   status          ApprovalStatus @default(PENDING)
   rejectionReason String?
+  videos          Video[]
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
+}
+
+model Video {
+  id               String              @id @default(cuid())
+  storyId          String
+  story            Story               @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  title            String
+  platform         Platform
+  aspectRatio      String              // "9:16" or "16:9"
+  style            String
+  voiceover        String
+  filePath         String?
+  thumbnailPath    String?
+  status           ApprovalStatus      @default(PENDING)
+  rejectionComment String?
+  publishedAt      DateTime?
+  analytics        AnalyticsSnapshot[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+}
+
+model AnalyticsSnapshot {
+  id                  String   @id @default(cuid())
+  videoId             String
+  video               Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  views               Int      @default(0)
+  reach               Int      @default(0)
+  likes               Int      @default(0)
+  shares              Int      @default(0)
+  comments            Int      @default(0)
+  watchTimeHours      Float    @default(0)
+  skip10sPct          Float    @default(0)
+  skip20sPct          Float    @default(0)
+  subscriptionsGained Int      @default(0)
+  demographicsJson    Json?
+  unmetSearchesJson   Json?
+  capturedAt          DateTime @default(now())
+}
+
+model TelegramConfig {
+  id                String   @id @default(cuid())
+  chatId            String
+  enabled           Boolean  @default(false)
+  lastApprovalEvent String?
+  updatedAt         DateTime @updatedAt
 }

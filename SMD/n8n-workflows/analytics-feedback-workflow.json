@@ -1,0 +1,34 @@
+{
+  "name": "SMD - Analytics & Feedback Loop (Phase 6)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 6 }]
+        }
+      },
+      "id": "analytics-cron",
+      "name": "Every 6 Hours Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { task: 'fetch-meta-and-youtube-insights', metrics: ['views', 'reach', 'skip10s', 'skip20s', 'demographics', 'unmetSearches'], loopBackTo: 'orchestrator' } }];"
+      },
+      "id": "analytics-collect",
+      "name": "Collect Insights & Unmet Searches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours Schedule": {
+      "main": [[{ "node": "Collect Insights & Unmet Searches", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

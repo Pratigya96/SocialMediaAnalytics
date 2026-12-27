@@ -1,0 +1,48 @@
+{
+  "name": "SMD - Production & Video Assembly (Phase 4)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "production-start",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "prod-webhook",
+      "name": "Story Approved Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ratio = $json.body?.platform === 'INSTAGRAM' ? '9:16' : '16:9';\nreturn [{ json: { storyId: $json.body?.storyId, aspectRatio: ratio, voiceEngine: 'Gemini Studio Voice', step: 'voiceover-and-ffmpeg' } }];"
+      },
+      "id": "prod-aspect-select",
+      "name": "Select 9:16 or 16:9 + Gemini Voice",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ...$json, status: 'READY_FOR_REVIEW', thumbnailGenerated: true, message: 'Send video + thumbnail side-by-side to SMD Video Review & Telegram' } }];"
+      },
+      "id": "prod-ready",
+      "name": "Notify Video Review Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Story Approved Trigger": {
+      "main": [[{ "node": "Select 9:16 or 16:9 + Gemini Voice", "type": "main", "index": 0 }]]
+    },
+    "Select 9:16 or 16:9 + Gemini Voice": {
+      "main": [[{ "node": "Notify Video Review Queue", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

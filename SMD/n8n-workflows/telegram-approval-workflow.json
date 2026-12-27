@@ -1,0 +1,35 @@
+{
+  "name": "SMD - Telegram Mobile Approvals (Phase 5)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "telegram-approval",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "tg-webhook",
+      "name": "Telegram Callback Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $json.body?.callback_query?.data || 'approve:s1';\nconst [action, id] = data.split(':');\nreturn [{ json: { action: action === 'approve' ? 'APPROVED' : 'REJECTED', targetId: id, source: 'telegram' } }];"
+      },
+      "id": "tg-parse",
+      "name": "Parse Approve/Reject Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Telegram Callback Webhook": {
+      "main": [[{ "node": "Parse Approve/Reject Action", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
