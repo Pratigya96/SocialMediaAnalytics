@@ -1,3 +1,5 @@
+import { hashPassword } from "@/lib/auth";
+
 export type ApprovalStatus = "PENDING" | "APPROVED" | "REJECTED";
 export type Platform = "INSTAGRAM" | "YOUTUBE" | "FACEBOOK";
 
@@ -5,9 +7,16 @@ export interface UserRecord {
   id: string;
   username: string;
   email: string;
+  passwordHash: string;
   role: "USER" | "ADMIN";
   status: ApprovalStatus;
   createdAt: string;
+}
+
+export function sanitizeUser(u: UserRecord): Omit<UserRecord, "passwordHash"> {
+  const { passwordHash: _omit, ...safe } = u;
+  void _omit;
+  return safe;
 }
 
 export interface SocialAccountRecord {
@@ -154,6 +163,7 @@ const initialState: AppState = {
       id: "u-admin",
       username: "admin",
       email: "admin@smd.local",
+      passwordHash: hashPassword(process.env.ADMIN_PASSWORD || "Admin@12345"),
       role: "ADMIN",
       status: "APPROVED",
       createdAt: "2026-12-20T10:00:00Z",
@@ -162,6 +172,7 @@ const initialState: AppState = {
       id: "u-rahul",
       username: "rahul_creator",
       email: "rahul@example.com",
+      passwordHash: hashPassword("Creator@123"),
       role: "USER",
       status: "PENDING",
       createdAt: "2026-12-27T04:10:00Z",
@@ -170,6 +181,7 @@ const initialState: AppState = {
       id: "u-priya",
       username: "priya_media",
       email: "priya@example.com",
+      passwordHash: hashPassword("Creator@123"),
       role: "USER",
       status: "PENDING",
       createdAt: "2026-12-27T03:54:00Z",

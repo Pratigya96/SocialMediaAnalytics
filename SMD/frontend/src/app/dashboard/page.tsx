@@ -76,6 +76,12 @@ export default function DashboardPage() {
   }
 
   async function loadAll() {
+    const meRes = await fetch("/api/auth/me");
+    if (meRes.status === 401) {
+      window.location.href = "/login";
+      return;
+    }
+
     const [uRes, aRes, agRes, tRes, sRes, vRes, tgRes, anRes] = await Promise.all([
       fetch("/api/admin/users"),
       fetch("/api/accounts"),
@@ -86,8 +92,7 @@ export default function DashboardPage() {
       fetch("/api/telegram"),
       fetch("/api/analytics"),
     ]);
-    const [uData, aData, agData, tData, sData, vData, tgData, anData] = await Promise.all([
-      uRes.json(),
+    const [aData, agData, tData, sData, vData, tgData, anData] = await Promise.all([
       aRes.json(),
       agRes.json(),
       tRes.json(),
@@ -96,7 +101,12 @@ export default function DashboardPage() {
       tgRes.json(),
       anRes.json(),
     ]);
-    setUsers(uData.users || []);
+    if (uRes.ok) {
+      const uData = await uRes.json();
+      setUsers(uData.users || []);
+    } else {
+      setUsers([]);
+    }
     setAccounts(aData.accounts || []);
     setAgents(agData.agents || []);
     setTrends(tData.trends || []);
@@ -370,8 +380,10 @@ export default function DashboardPage() {
         </div>
 
         <button
-          onClick={() => {
+          onClick={async () => {
+            await fetch("/api/auth/logout", { method: "POST" });
             localStorage.removeItem("smd_logged_in");
+            localStorage.removeItem("smd_user");
             window.location.href = "/";
           }}
           className="mt-4 w-full px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-400 text-left transition"

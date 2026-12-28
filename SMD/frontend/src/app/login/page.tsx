@@ -32,8 +32,15 @@ export default function LoginPage() {
         });
         setPassword("");
       } else {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Sign-in failed");
         localStorage.setItem("smd_logged_in", "true");
-        localStorage.setItem("smd_user", email || "admin@smd.local");
+        localStorage.setItem("smd_user", data.user.email);
         router.push("/dashboard");
       }
     } catch (err) {
